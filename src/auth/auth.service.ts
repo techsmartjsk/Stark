@@ -79,4 +79,18 @@ export class AuthService {
       data: { hashedRt },
     });
   }
+
+  async checkToken(token: string, isRefresh = false) {
+    try {
+      const secret = isRefresh
+        ? process.env.JWT_REFRESH_SECRET
+        : process.env.JWT_SECRET;
+  
+      const payload = await this.jwtService.verifyAsync(token, { secret });
+  
+      return { valid: true, payload };
+    } catch (err) {
+      return { valid: false, error: err.message };
+    }
+  }
 }

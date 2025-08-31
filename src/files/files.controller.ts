@@ -13,11 +13,11 @@ export class FilesController {
   getFiles() {
     return this.filesService.listFiles();
   }
-  
+
   @UseGuards(AuthGuard('jwt'))
   @Get(':filename')
   downloadFile(@Param('filename') filename: string, @Res() res: Response) {
-    const filePath = join('/home/stfpuser/', filename);
+    const filePath = join('/home/sftpuser/', filename);
     return res.download(filePath); // forces browser to download
   }
 }

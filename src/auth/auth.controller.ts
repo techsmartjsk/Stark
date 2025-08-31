@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Req, UseGuards } from '@nestjs/common';
+import { Controller, Post, Get, Body, Req, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './jwt.guard';
 import { RefreshGuard } from './refresh.guard';
@@ -6,6 +6,14 @@ import { RefreshGuard } from './refresh.guard';
 @Controller('auth')
 export class AuthController {
   constructor(private authService: AuthService) {}
+
+  @Post('check-token')
+  async checkToken(
+    @Body('token') token: string,
+    @Body('isRefresh') isRefresh: boolean = false,
+  ) {
+    return this.authService.checkToken(token, isRefresh);
+  }
 
   @Post('register')
   async register(@Body() body: { username: string; email: string; password: string }) {
